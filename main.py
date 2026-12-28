@@ -13,8 +13,19 @@ import os
 import re
 import secrets
 import sqlite3
+import sys
+import tempfile
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
+def database_path():
+    app_dir = os.path.dirname(__file__)
+    if os.access(app_dir, os.W_OK):
+        return os.path.join(app_dir, "expenses.db")
+    # Hosted platforms can make the code folder read-only. A temporary database lets the
+    # server start, but its data is lost when the instance is replaced.
+    print("WARNING: code folder is read-only; using a temporary database.", file=sys.stderr)
+    return os.path.join(tempfile.gettempdir(), "expenses.db")
+
+DB_PATH = database_path()
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
 OWNER_ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{2,32}")
 

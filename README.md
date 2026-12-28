@@ -104,6 +104,7 @@ One tool call can take several HTTP requests, so the default of 10 per minute is
 - **Rate limits:** they are kept in memory and reset on restart. They apply only when you start the server with `main.py`, not when a hosting platform imports `main.py:mcp`.
 - **Invites:** anyone with an invite can claim an owner ID that has no active key, including a revoked one, and see its expenses. Share invites only with people you trust.
 - **Storage:** API keys and invite codes are stored as SHA-256 hashes. Do not commit `expenses.db`.
+- **Hosted platforms:** if the code folder is read-only, the server uses a temporary database. Users, keys and expenses in it can be lost at any time, so this is for trial deployments only.
 - **Scaling:** SQLite allows one write at a time. Use a database server if you need several server instances or heavy writing.
 
 ## Project structure
