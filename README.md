@@ -94,8 +94,24 @@ Set these environment variables before starting the server.
 | `MCP_MAX_FAILURES` | `3` | Wrong keys or invite codes before an IP is blocked |
 | `MCP_BLOCK_MINUTES` | `5` | Block length, and the period over which failures are counted |
 | `MCP_PROXY_HOPS` | `1` | Trusted proxies in front of the server |
+| `TRUST_GATEWAY_IDENTITY` | off | Set to `true` only on FastMCP Gateway, to identify users by their Gateway sign-in |
 
 One tool call can take several HTTP requests, so the default of 10 per minute is strict. Raise it if normal use returns HTTP 429.
+
+## Deploy to FastMCP Gateway
+
+On [FastMCP Gateway](https://docs.horizon.prefect.io), users are identified by their Gateway sign-in, so invite codes, API keys and `/register` are not used.
+
+1. Deploy the repository with the entrypoint `main.py:mcp`.
+2. Keep **Gateway Authentication** turned on.
+3. Add the environment variable `TRUST_GATEWAY_IDENTITY` with the value `true`, then redeploy.
+4. To give someone access, invite them to your Gateway organization.
+
+Connect a client to `https://<server-name>.fastmcp.app/mcp` and sign in when asked.
+
+**Never set `TRUST_GATEWAY_IDENTITY` with Gateway Authentication off, or on your own server.** Clients could then pose as any user.
+
+The hosted database is temporary: expenses can disappear, or differ between requests. Use it for testing only.
 
 ## Security notes
 

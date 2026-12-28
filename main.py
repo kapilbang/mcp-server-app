@@ -125,7 +125,15 @@ def register_owner(invite_code, owner_id):
     return api_key
 
 def current_owner():
-    '''Return the owner ID for the Bearer API key on the current request.'''
+    '''Return the owner ID for the current request.'''
+    # Set only on FastMCP Gateway with its Authentication on: the gateway then supplies the
+    # signed-in user. Anywhere else a client could send this header and pose as anyone.
+    if os.environ.get("TRUST_GATEWAY_IDENTITY", "").lower() == "true":
+        actor = get_http_headers().get("horizon-actor")
+        if not actor:
+            raise PermissionError("No signed-in user. Check that Gateway Authentication is on.")
+        # The colon keeps these separate from registered owner IDs
+        return f"gateway:{actor}"
     auth = get_http_headers(include={"authorization"}).get("authorization", "")
     if not auth.startswith("Bearer "):
         raise PermissionError("Missing API key. Register at /register and send the key as a Bearer token.")
