@@ -1,0 +1,10 @@
+# Local data: expenses and hashed API keys
+*.db
+*.db-wal
+*.db-shm
+
+# Environment, caches and logs
+.venv/
+__pycache__/
+.env
+*.log

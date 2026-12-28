@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "expense-api-key",
+      "description": "Expense Tracker API key (from /register)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "ExpenseTracker": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:expense-api-key}"
+      }
+    }
+  }
+}
